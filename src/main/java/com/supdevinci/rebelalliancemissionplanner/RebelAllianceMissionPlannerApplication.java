@@ -9,6 +9,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 
 import java.util.Arrays;
 import java.util.List;
@@ -28,6 +29,7 @@ public class RebelAllianceMissionPlannerApplication {
     }
 
     @Bean
+    @Profile("!test") // the console menu waits for keyboard input: never run it in tests
     CommandLineRunner ihm(VaisseauRepository ships,
                           PersonnageRepository passengers,
                           PlaneteRepository planets) {
@@ -51,7 +53,6 @@ public class RebelAllianceMissionPlannerApplication {
             planets.findAll().forEach(p -> System.out.println("  " + p.id() + " - " + p.nom()));
             int planetId = readOne(scanner, "Please select a planet (id): ");
 
-            // then call your service, e.g. missionService.creer(missionName, planetId, shipId, crewIds)
         };
 
     }
