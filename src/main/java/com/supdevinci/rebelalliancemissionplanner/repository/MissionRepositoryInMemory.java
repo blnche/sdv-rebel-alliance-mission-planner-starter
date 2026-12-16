@@ -10,11 +10,7 @@ import java.util.Optional;
 @Repository
 public class MissionRepositoryInMemory implements MissionRepository {
 
-    private static final List<Mission> MISSIONS  = new ArrayList<Mission>();
-
-    MissionRepositoryInMemory(ArrayList<Mission> missions) {
-        MISSIONS.addAll(missions);
-    }
+    private final List<Mission> MISSIONS  = new ArrayList<>();
 
     @Override
     public List<Mission> findAll() {
@@ -26,4 +22,9 @@ public class MissionRepositoryInMemory implements MissionRepository {
         return MISSIONS.stream().filter(p -> p.id() == id).findFirst();
     }
 
+    @Override
+    public Mission save(Mission mission) {
+        MISSIONS.add(mission);
+        return mission;
+    }
 }

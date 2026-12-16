@@ -9,4 +9,6 @@ public interface MissionRepository {
     List<Mission> findAll();
 
     Optional<Mission> findById(int id);
+
+    Mission save(Mission mission);
 }
