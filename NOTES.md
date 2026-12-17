@@ -12,3 +12,12 @@
 3. Votre liste de missions est-elle un tableau JSON nu ou un objet qui la contient ? Que se passerait-il si vous deviez ajouter un total ou une pagination ?
 - La liste de missions est un objet qui contient la liste, par exemple `{"missions": [...]}` plutôt qu'un tableau nu `[...]`.
 - Si on devait ajouter un total ou une pagination, avec un tableau nu il faudrait casser le contrat de l'API (changer la structure de la réponse), ce qui briserait les clients existants. Avec un objet enveloppant, on peut simplement ajouter des champs (`"total": 10`, `"page": 1`) sans toucher à la clé `"missions"` : les clients existants continuent de fonctionner.
+
+
+4. Pourquoi 409 pour un vaisseau déjà engagé, et 422 pour un équipage trop nombreux ?
+- 409 (Conflict) : la requête est techniquement valide, mais elle entre en conflit avec l'état actuel du système. Le vaisseau existe, les données sont correctes, mais il est déjà engagé sur une autre mission. C'est un problème de cohérence avec l'état existant, pas un problème avec la requête elle-même.
+- 422 (Unprocessable Entity) : la requête est bien formée mais viole une règle métier sur les données envoyées. L'équipage est trop nombreux pour ce vaisseau : c'est la valeur fournie par le client qui est en cause, pas l'état du système.
+
+5. Pourquoi une action « terminer » plutôt qu'une modification du statut par le client ?
+- Si on laissait le client modifier le statut librement, il pourrait mettre n'importe quelle valeur, par exemple repasser une mission terminée en cours. On ne veut pas ça.
+- Avec une action dédiée, c'est le serveur qui décide si c'est possible ou non. Il vérifie, il libère le vaisseau, et il refuse si ce n'est pas autorisé. Le client dit juste "je veux terminer cette mission", pas "je change le statut à COMPLETED".
