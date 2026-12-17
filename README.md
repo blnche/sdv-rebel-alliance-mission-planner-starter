@@ -32,3 +32,59 @@ Les identifiants sont ceux de [SWAPI](https://swapi.dev). Les implémentations s
 > Les noms des classes, des attributs, des méthodes et des packages **ne sont pas imposés** : renommez, déplacez, complétez librement.
 
 Tout le reste (missions, règles métier, API, persistance, client SWAPI) est à écrire.
+
+## API REST
+
+L'application tourne sur le port **8081**.
+
+### Routes
+
+| Méthode | URL | Description | Réponse |
+|---|---|---|---|
+| GET | `/api/ships` | Liste tous les vaisseaux | 200 |
+| GET | `/api/planets` | Liste toutes les planètes | 200 |
+| GET | `/api/passengers` | Liste tous les personnages | 200 |
+| GET | `/api/missions` | Liste toutes les missions | 200 |
+| GET | `/api/missions/{id}` | Détail d'une mission | 200 |
+| POST | `/api/missions` | Crée une mission | 201 + header `Location` |
+
+### Exemples
+
+**Lister les vaisseaux**
+```bash
+curl http://localhost:8081/api/ships
+```
+
+**Lister les planètes**
+```bash
+curl http://localhost:8081/api/planets
+```
+
+**Lister les personnages**
+```bash
+curl http://localhost:8081/api/passengers
+```
+
+**Lister les missions**
+```bash
+curl http://localhost:8081/api/missions
+```
+
+**Détail d'une mission**
+```bash
+curl http://localhost:8081/api/missions/1
+```
+
+**Créer une mission**
+```bash
+curl -X POST http://localhost:8081/api/missions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "missionName": "Operation Alderaan",
+    "shipId": 2,
+    "planetId": 1,
+    "crewIds": [1, 2]
+  }'
+```
+
+Réponse : `201 Created` avec le header `Location: /api/missions/1`
