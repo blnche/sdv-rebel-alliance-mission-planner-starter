@@ -15,7 +15,7 @@ public class ApiErrors {
     @ExceptionHandler(CrewTooLargeException.class)
     public ProblemDetail crewTooLarge(CrewTooLargeException e) {
         log.warn("Crew too large: {}", e);
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, e.getMessage());
     }
 
     @ExceptionHandler(NotFoundException.class)
@@ -27,6 +27,18 @@ public class ApiErrors {
     @ExceptionHandler(ShipAlreadyEngagedException.class)
     public ProblemDetail shipAlreadyEngaged(ShipAlreadyEngagedException e) {
         log.warn("Ship conflict: {}", e);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(MissionAlreadyCompletedException.class)
+    public ProblemDetail missionAlreadyCompleted(MissionAlreadyCompletedException e) {
+        log.warn("The mission is already completed: {}", e);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(TooManyMissionsException.class)
+    public ProblemDetail tooManyMissions(TooManyMissionsException e) {
+        log.warn("Too many missions: {}", e);
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 

@@ -1,12 +1,7 @@
 package com.supdevinci.rebelalliancemissionplanner.service;
 
-import com.supdevinci.rebelalliancemissionplanner.exception.CrewTooLargeException;
-import com.supdevinci.rebelalliancemissionplanner.exception.NotFoundException;
-import com.supdevinci.rebelalliancemissionplanner.exception.ShipAlreadyEngagedException;
-import com.supdevinci.rebelalliancemissionplanner.model.Mission;
-import com.supdevinci.rebelalliancemissionplanner.model.Personnage;
-import com.supdevinci.rebelalliancemissionplanner.model.Planete;
-import com.supdevinci.rebelalliancemissionplanner.model.Vaisseau;
+import com.supdevinci.rebelalliancemissionplanner.exception.*;
+import com.supdevinci.rebelalliancemissionplanner.model.*;
 import com.supdevinci.rebelalliancemissionplanner.repository.MissionRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PersonnageRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PlaneteRepository;
@@ -48,8 +43,10 @@ public class MissionService implements IMissionService {
         checkCapacity(ship, crew);
         // STEP 3: R3
         checkShipAvailable(ship);
-        // STEP 4: Create
-        Mission mission = new Mission(nextId(), missionName, planet, ship, crew);
+        // STEP 4: Check ongoing missions
+        checkOngoingMissions();
+        // STEP 5: Create
+        Mission mission = new Mission(nextId(), missionName, planet, ship, crew, MissionStatus.PLANNED);
         return missionRepository.save(mission);
     }
 
@@ -79,7 +76,7 @@ public class MissionService implements IMissionService {
 
     private void checkShipAvailable(Vaisseau ship) {
         missionRepository.findAll().stream()
-                .filter(m -> m.ship().id() == ship.id())
+                .filter(m -> m.ship().id() == ship.id() && m.status() != MissionStatus.COMPLETED)
                 .findFirst()
                 .ifPresent(m -> {
                     throw new ShipAlreadyEngagedException(ship.nom(), m.name());
@@ -93,4 +90,20 @@ public class MissionService implements IMissionService {
                 .orElse(0) + 1;
     }
 
+    public Mission complete(int id) {
+        Mission mission = findOne(id);
+        if (mission.status() == MissionStatus.COMPLETED) {
+            throw new MissionAlreadyCompletedException(id);
+        }
+        return missionRepository.save(mission.complete());
+    }
+
+    public void checkOngoingMissions() {
+        long count = missionRepository.findAll().stream()
+                .filter(m -> m.status() == MissionStatus.PLANNED)
+                .count();
+        if (count >= 4) {
+            throw new TooManyMissionsException();
+        }
+    }
 }

@@ -41,4 +41,7 @@ public class MissionController {
         log.info("Mission created with success");
         return ResponseEntity.created(adresse).body(MissionResponse.fromModel(created));
     }
+
+    @PostMapping("{id}/complete")
+    public MissionResponse complete(@PathVariable int id) { return MissionResponse.fromModel(service.complete(id)); }
 }

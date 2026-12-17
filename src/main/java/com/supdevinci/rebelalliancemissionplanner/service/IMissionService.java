@@ -8,4 +8,6 @@ public interface IMissionService {
     List<Mission> findAll();
     Mission findOne(int id);
     Mission create(String missionName, int planetId, int shipId, List<Integer> crewIds);
+    Mission complete(int id);
+    void checkOngoingMissions();
 }

@@ -24,6 +24,7 @@ public class MissionRepositoryInMemory implements MissionRepository {
 
     @Override
     public Mission save(Mission mission) {
+        MISSIONS.removeIf(m -> m.id() == mission.id());
         MISSIONS.add(mission);
         return mission;
     }
