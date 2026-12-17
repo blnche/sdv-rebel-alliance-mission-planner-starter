@@ -3,7 +3,7 @@ package com.supdevinci.rebelalliancemissionplanner.api;
 import com.supdevinci.rebelalliancemissionplanner.dto.MissionRequest;
 import com.supdevinci.rebelalliancemissionplanner.dto.MissionResponse;
 import com.supdevinci.rebelalliancemissionplanner.model.Mission;
-import com.supdevinci.rebelalliancemissionplanner.service.MissionService;
+import com.supdevinci.rebelalliancemissionplanner.service.IMissionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +15,10 @@ import java.util.List;
 @RestController
 @RequestMapping("api/missions")
 public class MissionController {
-    private final MissionService service;
+    private final IMissionService service;
     private final static Logger log = LoggerFactory.getLogger(MissionController.class);
 
-    public MissionController(MissionService service) {
+    public MissionController(IMissionService service) {
         this.service = service;
     }
 

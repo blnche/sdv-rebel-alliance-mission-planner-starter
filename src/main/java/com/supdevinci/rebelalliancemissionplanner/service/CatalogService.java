@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class CatalogService {
+public class CatalogService implements ICatalogService {
     private final VaisseauRepository shipsRepository;
     private final PersonnageRepository passengersRepository;
     private final PlaneteRepository planetsRepository;
