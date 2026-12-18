@@ -47,6 +47,7 @@ L'application tourne sur le port **8081**.
 | GET | `/api/missions` | Liste toutes les missions | 200 |
 | GET | `/api/missions/{id}` | Détail d'une mission | 200 |
 | POST | `/api/missions` | Crée une mission | 201 + header `Location` |
+| POST | `/api/missions/{id}/complete` | Termine une mission | 200 |
 
 ### Exemples
 
@@ -88,3 +89,10 @@ curl -X POST http://localhost:8081/api/missions \
 ```
 
 Réponse : `201 Created` avec le header `Location: /api/missions/1`
+
+**Terminer une mission**
+```bash
+curl -X POST http://localhost:8081/api/missions/1/complete
+```
+
+Réponse : `200 OK` avec la mission mise à jour (statut `COMPLETED`)
