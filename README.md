@@ -1,6 +1,6 @@
 # Rebel Alliance Mission Planner · Starter
 
-Point de départ du TP du module M1. L'énoncé est fourni à part (TP jour 1, 2 et 3).
+Projet réalisé par **RICHIR Marie** et **PELTIER Blanche** dans le cadre du module JAVA M1 SUP de Vinci.
 
 ## Technologies
 
@@ -99,13 +99,17 @@ Réponse : `200 OK` avec la mission mise à jour (statut `COMPLETED`)
 
 ## Persistance
 
-Le stockage est configurable dans `application.yml` :
+Tous les paramètres sont dans `application.yml` :
 
 ```yaml
 app:
   missions:
-    storage: file   # "file" ou "memory"
-    file: data/missions.json
+    storage: file          # "file" → fichier JSON | "memory" → en mémoire (défaut)
+    file: data/missions.json  # chemin du fichier (si storage: file)
+  catalog:
+    source: swapi          # "swapi" → API SWAPI | "memory" → catalogue en dur (défaut)
+  swapi:
+    url: https://swapi.dev/api  # adresse de SWAPI
 ```
 
 Le fichier `data/missions.json` est créé automatiquement à la première écriture. Il n'est pas versionné.

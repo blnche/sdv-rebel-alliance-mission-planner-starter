@@ -24,8 +24,12 @@
 
 
 6. Trois caractéristiques des données qui posent problème pour votre modèle.
-- L'id est dans l'URL pas dans le JSON, les nombres sont des strings ("6"), et certaines capacités valent "unknown" ou "n/a".
+- L'id n'est pas dans le JSON mais dans l'URL de chaque vaisseau (ex: `.../starships/10/`). On l'extrait en parsant la fin de l'URL dans la méthode `extractId()`.
+- Les capacités passagers sont des strings avec virgules ("843,342") plutôt que des entiers. On les parse avec `Integer.parseInt(s.passengers().replace(",", ""))`.
+- Certaines valeurs valent "unknown" ou "n/a" (par exemple pour des vaisseaux sans passagers connus). `parseInt` lève une `NumberFormatException` dans ce cas, ce qu'on attrape pour retourner un `Optional.empty()` et ignorer ces vaisseaux.
 
 
 7. Où avez-vous placé la conversion des données SWAPI vers votre modèle ? Avez-vous des objets distincts pour la réponse SWAPI et pour votre modèle ? Qu'est-ce qui changerait si demain les vaisseaux venaient d'un fichier local ?
-- Dans la couche repository, dans le package créé exprès pour swapi. 
+- La conversion est placée dans la couche repository, dans le package `repository/swapi` créé exprès. C'est le repository qui connaît SWAPI, pas le service.
+- Oui, on a des objets distincts : `SwapiStarship` et `SwapiResponse` représentent ce que SWAPI renvoie, et `Vaisseau` est le modèle métier de l'application. La conversion entre les deux se fait dans la méthode `toShip()` du `SwapiShipRepository`.
+- Si demain les vaisseaux venaient d'un fichier local, on créerait un nouveau repository qui implémente `VaisseauRepository` et lit le fichier. Le service et les controllers ne changeraient pas du tout : ils parlent à l'interface, pas à l'implémentation. On changerait juste la propriété `app.catalog.source` dans l'`application.yml`.
