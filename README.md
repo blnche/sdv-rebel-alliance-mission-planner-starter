@@ -96,3 +96,35 @@ curl -X POST http://localhost:8081/api/missions/1/complete
 ```
 
 Réponse : `200 OK` avec la mission mise à jour (statut `COMPLETED`)
+
+## Persistance
+
+Le stockage est configurable dans `application.yml` :
+
+```yaml
+app:
+  missions:
+    storage: file   # "file" ou "memory"
+    file: data/missions.json
+```
+
+Le fichier `data/missions.json` est créé automatiquement à la première écriture. Il n'est pas versionné.
+
+### Format du fichier JSON
+
+```json
+{
+  "missions": [
+    {
+      "id": 1,
+      "name": "Operation Tatooine",
+      "planet": { "id": 1, "nom": "Tatooine" },
+      "ship": { "id": 10, "nom": "Millennium Falcon", "capacitePassagers": 6 },
+      "crew": [
+        { "id": 1, "nom": "Luke Skywalker" }
+      ],
+      "status": "PLANNED"
+    }
+  ]
+}
+```
