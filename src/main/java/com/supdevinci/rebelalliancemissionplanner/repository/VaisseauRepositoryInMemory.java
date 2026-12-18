@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 // renommez, déplacez, complétez ce dont vous avez besoin.
 // Extrait de SWAPI : les identifiants sont ceux de SWAPI.
 @Repository
-@ConditionalOnProperty(name = "app.swapi.source", havingValue = "memory", matchIfMissing = true)
+@ConditionalOnProperty(name = "app.catalog.source", havingValue = "memory", matchIfMissing = true)
 public class VaisseauRepositoryInMemory implements VaisseauRepository {
 
     private static final List<Vaisseau> VAISSEAUX = List.of(

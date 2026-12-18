@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-@ConditionalOnProperty(name = "app.swapi.source", havingValue = "swapi")
+@ConditionalOnProperty(name = "app.catalog.source", havingValue = "swapi")
 public class SwapiShipRepository implements VaisseauRepository {
 
     private final RestClient client;
@@ -34,7 +34,7 @@ public class SwapiShipRepository implements VaisseauRepository {
                     .flatMap(s -> toShip(s).stream())
                     .toList();
         } catch (RestClientException e) {
-            throw new SwapiUnavailableException("SWAPI injoignable", e);
+            throw new SwapiUnavailableException("SWAPI is unreachable", e);
         }
     }
 

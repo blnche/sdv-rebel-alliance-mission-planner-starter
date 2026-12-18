@@ -24,4 +24,8 @@
 
 
 6. Trois caractéristiques des données qui posent problème pour votre modèle.
-- l'id est dans l'URL pas dans le JSON, les nombres sont des strings ("6"), et certaines capacités valent "unknown" ou "n/a".
+- L'id est dans l'URL pas dans le JSON, les nombres sont des strings ("6"), et certaines capacités valent "unknown" ou "n/a".
+
+
+7. Où avez-vous placé la conversion des données SWAPI vers votre modèle ? Avez-vous des objets distincts pour la réponse SWAPI et pour votre modèle ? Qu'est-ce qui changerait si demain les vaisseaux venaient d'un fichier local ?
+- Dans la couche repository, dans le package créé exprès pour swapi. 

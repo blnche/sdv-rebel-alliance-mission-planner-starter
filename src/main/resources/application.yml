@@ -2,6 +2,11 @@ spring:
   application:
     name: rebel-alliance-mission-planner-starter
 
+  http:
+    clients:
+      connect-timeout: 5s # établir la connexion
+      read-timeout: 10s # attendre la réponse
+
 server:
   port: 8081
 
@@ -9,6 +14,7 @@ app:
   missions:
     storage: file
     file: data/missions.json
-  swapi:
+  catalog:
     source: swapi
+  swapi:
     url: https://swapi.dev/api

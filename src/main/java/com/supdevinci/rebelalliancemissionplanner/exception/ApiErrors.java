@@ -42,6 +42,12 @@ public class ApiErrors {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
     }
 
+    @ExceptionHandler(SwapiUnavailableException.class)
+    public ProblemDetail swapiUnavailable(SwapiUnavailableException e) {
+        log.error("SWAPI unavailable: {}", e);
+        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, "Service temporarily unavailable");
+    }
+
     @ExceptionHandler(MissionException.class)
     public ProblemDetail missionError(MissionException e) {
         log.error("Unexpected mission error: {}", e);

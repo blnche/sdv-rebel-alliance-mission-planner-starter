@@ -1,0 +1,5 @@
+app:
+  missions:
+    storage: memory
+  catalog:
+    source: memory
