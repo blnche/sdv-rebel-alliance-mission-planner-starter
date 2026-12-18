@@ -1,5 +1,6 @@
 package com.supdevinci.rebelalliancemissionplanner.repository;
 
+import com.supdevinci.rebelalliancemissionplanner.exception.StorageException;
 import com.supdevinci.rebelalliancemissionplanner.model.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -49,7 +50,7 @@ public class MissionRepositoryJsonTest {
         Files.writeString(fichier, "{ pas du json");
 
         assertThatThrownBy(() -> repo(fichier).findAll())
-                .isInstanceOf(RuntimeException.class)
+                .isInstanceOf(StorageException.class)
                 .hasMessageContaining("missions.json");
     }
 }
