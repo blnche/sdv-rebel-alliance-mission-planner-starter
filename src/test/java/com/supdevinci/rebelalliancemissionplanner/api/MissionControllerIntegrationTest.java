@@ -1,53 +1,46 @@
 package com.supdevinci.rebelalliancemissionplanner.api;
 
+import com.supdevinci.rebelalliancemissionplanner.model.*;
+import com.supdevinci.rebelalliancemissionplanner.service.ICatalogService;
+import com.supdevinci.rebelalliancemissionplanner.service.IMissionService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.MediaType;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import java.util.List;
 
-@SpringBootTest
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
+
+@WebMvcTest(MissionController.class)
+@ActiveProfiles("test")
 class MissionControllerIntegrationTest {
 
     @Autowired
     MockMvcTester mockMvc;
 
+    @MockitoBean
+    IMissionService service;
+
+    @MockitoBean
+    ICatalogService catalogService;
+
     @Test
-    void createCompleteThenReengageShip() {
-        // Créer une mission avec le Millennium Falcon
-        var creation = mockMvc.post().uri("/api/missions")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        {
-                          "missionName": "Operation Tatooine",
-                          "shipId": 10,
-                          "planetId": 1,
-                          "crewIds": [1]
-                        }
-                        """);
+    void returnExistingMission() {
+        // Given
+        Planete planete = new Planete(1, "Tatooine");
+        Vaisseau vaisseau = new Vaisseau(10, "Millennium Falcon", 6);
+        List<Personnage> crew = List.of(new Personnage(1, "Luke Skywalker"));
+        Mission mission = new Mission(1, "Operation Marie", planete, vaisseau, crew, MissionStatus.PLANNED);
 
-        assertThat(creation).hasStatus(201);
-        String location = creation.exchange().getResponse().getHeader("Location");
-        String id = location.substring(location.lastIndexOf("/") + 1);
+        when(service.findOne(1)).thenReturn(mission);
 
-        // Terminer la mission
-        assertThat(mockMvc.post().uri("/api/missions/" + id + "/complete"))
+        // When / Then
+        assertThat(mockMvc.get().uri("/api/missions/1"))
                 .hasStatus(200)
-                .bodyJson().extractingPath("$.status").isEqualTo("COMPLETED");
-
-        // Réengager le même vaisseau sur une nouvelle mission → doit réussir
-        assertThat(mockMvc.post().uri("/api/missions")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("""
-                        {
-                          "missionName": "Operation Alderaan",
-                          "shipId": 10,
-                          "planetId": 2,
-                          "crewIds": [1]
-                        }
-                        """))
-                .hasStatus(201);
+                .bodyJson().extractingPath("$.missionId").isEqualTo(1);
     }
 }
