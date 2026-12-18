@@ -21,3 +21,7 @@
 5. Pourquoi une action « terminer » plutôt qu'une modification du statut par le client ?
 - Si on laissait le client modifier le statut librement, il pourrait mettre n'importe quelle valeur, par exemple repasser une mission terminée en cours. On ne veut pas ça.
 - Avec une action dédiée, c'est le serveur qui décide si c'est possible ou non. Il vérifie, il libère le vaisseau, et il refuse si ce n'est pas autorisé. Le client dit juste "je veux terminer cette mission", pas "je change le statut à COMPLETED".
+
+
+6. Trois caractéristiques des données qui posent problème pour votre modèle.
+- l'id est dans l'URL pas dans le JSON, les nombres sont des strings ("6"), et certaines capacités valent "unknown" ou "n/a".

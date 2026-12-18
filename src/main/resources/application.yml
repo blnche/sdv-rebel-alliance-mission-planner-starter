@@ -9,3 +9,6 @@ app:
   missions:
     storage: file
     file: data/missions.json
+  swapi:
+    source: swapi
+    url: https://swapi.dev/api
